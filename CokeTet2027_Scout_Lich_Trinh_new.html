@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coke Tết 2027 – Lịch trình scout location</title>
+<style>
+  :root{--red:#d7191f;--red-soft:#fdecec;--ink:#1d1d1f;--muted:#6b6b70;--line:#e6e6ea;--bg:#f7f7f8;--amber-soft:#fff4e0;--blue:#1f4e8c;--blue-soft:#e9f0fa}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:14px}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 48px}
+  header{border-bottom:3px solid var(--red);padding-bottom:12px;margin-bottom:18px}
+  .eyebrow{color:var(--red);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  h1{margin:4px 0;font-size:26px}
+  .meta{color:var(--muted);font-size:13px}
+  h2{font-size:17px;margin:28px 0 10px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat b{display:block;font-size:20px}
+  .stat span{font-size:12px;color:var(--muted)}
+  #map{height:440px;border-radius:10px;border:1px solid var(--line)}
+  .btn{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:8px;font-size:13px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#fafafb;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  td.time{white-space:nowrap;font-weight:600;width:115px}
+  td.dur{white-space:nowrap;width:110px}
+  tr.stop td{background:var(--red-soft)}
+  tr.stop.key td{background:#fbd9da}
+  tr.stop td.place,tr.base td.place{font-weight:700}
+  tr.base td{background:var(--blue-soft)}
+  tr.move td{color:var(--muted);font-size:13px}
+  tr.break td{background:var(--amber-soft)}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;margin-right:6px}
+  .num.ff{background:var(--blue);font-size:10px}
+  .addr{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+  .prio{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--red);border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+  .coord{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+  .coords a{color:var(--red);font-weight:600;text-decoration:none;white-space:nowrap}
+  ul{margin:6px 0;padding-left:20px}
+  li{margin:3px 0}
+  .warn{background:var(--amber-soft);border:1px solid #f3d59b;border-radius:10px;padding:10px 16px;font-size:13px}
+  .pin{background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font-size:12px}
+  .pin.ff{background:var(--blue);width:34px;height:34px;font-size:10px}
+  footer{margin-top:28px;color:var(--muted);font-size:12px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media print{body{background:#fff}#map{height:320px}.btn{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">FlexFilms · Coca-Cola Tết 2027</div>
+  <h1>Lịch trình scout location</h1>
+  <div class="meta">6 location · xe 16 chỗ · đi Làng SOS đầu tiên · ưu tiên Villa A83/A85 và Làng SOS · Làng SOS tránh giờ 11h–13h</div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>06:00</b><span>Xuất phát FlexFilms</span></div>
+  <div class="stat"><b>~16:45</b><span>Về lại FlexFilms</span></div>
+  <div class="stat"><b>~114 km</b><span>Tổng quãng đường</span></div>
+  <div class="stat"><b>~5h30</b><span>Thời gian chạy xe</span></div>
+</div>
+
+<iframe id="map" src="https://www.google.com/maps/embed?origin=mfe&pb=!1m33!4m32!4m3!3m2!1d10.7368503!2d106.7081136!4m3!3m2!1d10.8385777!2d106.6466763!4m3!3m2!1d10.9005581!2d106.6042954!4m3!3m2!1d10.7989322!2d106.6524119!4m3!3m2!1d10.7512135!2d106.6632936!4m3!3m2!1d10.7903!2d106.8176!4m3!3m2!1d10.8323257!2d106.7307272!4m3!3m2!1d10.7368503!2d106.7081136!3m1!1svi!5m1!1svi" style="width:100%;border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+<a class="btn" target="_blank" href="https://www.google.com/maps/dir/10.7368503,106.7081136/10.8385777,106.6466763/10.9005581,106.6042954/10.7989322,106.6524119/10.7512135,106.6632936/10.7903,106.8176/10.8323257,106.7307272/10.7368503,106.7081136">Mở chỉ đường trên Google Maps</a>
+
+<h2>Lịch trình</h2>
+<table>
+  <thead><tr><th>Giờ</th><th>Thời lượng</th><th>Việc</th></tr></thead>
+  <tbody>
+    <tr class="base"><td class="time">05:45 – 06:00</td><td class="dur">15 phút</td><td class="place"><span class="num ff">FF</span>Tập trung tại FlexFilms</td></tr>
+    <tr class="move"><td class="time">06:00 – 06:45</td><td class="dur">45 phút</td><td>Di chuyển 18,2 km</td></tr>
+    <tr class="stop key"><td class="time">06:45 – 07:45</td><td class="dur"><b>1 giờ</b></td><td class="place"><span class="num">1</span>Làng trẻ em SOS Gò Vấp <span class="prio">Ưu tiên</span></td></tr>
+    <tr class="move"><td class="time">07:45 – 08:20</td><td class="dur">35 phút</td><td>Di chuyển 10,4 km</td></tr>
+    <tr class="stop"><td class="time">08:20 – 09:05</td><td class="dur">45 phút</td><td class="place"><span class="num">2</span>Phim trường Hồng Phượng</td></tr>
+    <tr class="move"><td class="time">09:05 – 09:50</td><td class="dur">45 phút</td><td>Di chuyển 15,4 km</td></tr>
+    <tr class="stop"><td class="time">09:50 – 10:30</td><td class="dur">40 phút</td><td class="place"><span class="num">3</span>Chung cư K300</td></tr>
+    <tr class="move"><td class="time">10:30 – 11:05</td><td class="dur">35 phút</td><td>Di chuyển 6,6 km</td></tr>
+    <tr class="stop"><td class="time">11:05 – 11:45</td><td class="dur">40 phút</td><td class="place"><span class="num">4</span>Hẻm Phạm Đôn</td></tr>
+    <tr class="break"><td class="time">11:45 – 12:35</td><td class="dur">50 phút</td><td><b>Ăn trưa</b> (Chợ Lớn)</td></tr>
+    <tr class="move"><td class="time">12:35 – 13:40</td><td class="dur">1 giờ 5 phút</td><td>Di chuyển 23,4 km</td></tr>
+    <tr class="stop key"><td class="time">13:40 – 14:25</td><td class="dur"><b>45 phút</b></td><td class="place"><span class="num">5</span>Palm Villa A83 / A85 <span class="prio">Ưu tiên</span></td></tr>
+    <tr class="move"><td class="time">14:25 – 15:20</td><td class="dur">55 phút</td><td>Di chuyển 16,9 km</td></tr>
+    <tr class="stop"><td class="time">15:20 – 15:55</td><td class="dur">35 phút</td><td class="place"><span class="num">6</span>Phim trường Cô 7 Vườn Lan</td></tr>
+    <tr class="move"><td class="time">15:55 – 16:45</td><td class="dur">50 phút</td><td>Di chuyển 22,6 km</td></tr>
+    <tr class="base"><td class="time">~16:45</td><td class="dur"></td><td class="place"><span class="num ff">FF</span>Về FlexFilms</td></tr>
+  </tbody>
+</table>
+
+<h2>Toạ độ pin</h2>
+<table class="coords">
+  <thead><tr><th>Điểm</th><th>Địa chỉ</th><th>Toạ độ</th><th></th></tr></thead>
+  <tbody>
+    <tr><td><span class="num ff">FF</span>FlexFilms</td><td>11 Đường số 40, KĐC Tân Quy Đông, Tân Hưng</td><td class="coord">10.7368503, 106.7081136</td><td><a target="_blank" href="https://www.google.com/maps?q=10.7368503,106.7081136">Mở pin</a></td></tr>
+    <tr><td><span class="num">1</span>Làng trẻ em SOS</td><td>697 Quang Trung, An Hội Tây, Gò Vấp</td><td class="coord">10.8385777, 106.6466763</td><td><a target="_blank" href="https://www.google.com/maps?q=10.8385777,106.6466763">Mở pin</a></td></tr>
+    <tr><td><span class="num">2</span>Phim trường Hồng Phượng</td><td>7 Tổ 53 ấp Thới Tứ 2, Đông Thạnh, Hóc Môn</td><td class="coord">10.9005581, 106.6042954</td><td><a target="_blank" href="https://www.google.com/maps?q=10.9005581,106.6042954">Mở pin</a></td></tr>
+    <tr><td><span class="num">3</span>Chung cư K300</td><td>28 Quách Văn Tuấn, Bảy Hiền</td><td class="coord">10.7989322, 106.6524119</td><td><a target="_blank" href="https://www.google.com/maps?q=10.7989322,106.6524119">Mở pin</a></td></tr>
+    <tr><td><span class="num">4</span>Hẻm Phạm Đôn</td><td>15B Phạm Đôn, Chợ Lớn</td><td class="coord">10.7512135, 106.6632936</td><td><a target="_blank" href="https://www.google.com/maps?q=10.7512135,106.6632936">Mở pin</a></td></tr>
+    <tr><td><span class="num">5</span>Palm Villa A83 / A85</td><td>Palm City, Long Trường, TP Thủ Đức</td><td class="coord">10.7903, 106.8176</td><td><a target="_blank" href="https://www.google.com/maps?q=10.7903,106.8176">Mở pin</a></td></tr>
+    <tr><td><span class="num">6</span>Vườn Lan</td><td>42 Đường số 26, Hiệp Bình</td><td class="coord">10.8323257, 106.7307272</td><td><a target="_blank" href="https://www.google.com/maps?q=10.8323257,106.7307272">Mở pin</a></td></tr>
+  </tbody>
+</table>
+
+<h2>Lưu ý</h2>
+<div class="warn">
+  <ul>
+    <li>Làng SOS: đoàn tới 06:45, báo trước làng để có người đón sớm.</li>
+    <li>Hẻm Phạm Đôn: xe 16 chỗ thả đoàn đầu hẻm, đi bộ vào.</li>
+    <li>Palm: báo trước bảo vệ biển số xe, gửi tài xế số căn A83 / A85.</li>
+  </ul>
+</div>
+
+<footer>FlexFilms · Coke Tết 2027 · Scout location</footer>
+</div>
+
+</body>
+</html>
