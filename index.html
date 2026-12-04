@@ -19,33 +19,50 @@
   .stat b{display:block;font-size:20px}
   .stat span{font-size:12px;color:var(--muted)}
   #map{height:440px;border-radius:10px;border:1px solid var(--line)}
-  .btn{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:8px;font-size:13px}
+  .btn{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:8px;font-size:13px;border:0;cursor:pointer;font-family:inherit}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .bar .btn{margin-top:0}
+  .hint{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+  #msg{font-size:12.5px;color:var(--blue);font-weight:600}
   table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
   th{background:#fafafb;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   tr:last-child td{border-bottom:none}
-  td.time{white-space:nowrap;font-weight:600;width:115px}
-  td.dur{white-space:nowrap;width:110px}
+  td.time{white-space:nowrap;font-weight:600;width:170px}
+  td.dur{white-space:nowrap;width:120px}
+  td.act{white-space:nowrap;width:96px;text-align:right}
   tr.stop td{background:var(--red-soft)}
   tr.stop.key td{background:#fbd9da}
   tr.stop td.place,tr.base td.place{font-weight:700}
   tr.base td{background:var(--blue-soft)}
   tr.move td{color:var(--muted);font-size:13px}
   tr.break td{background:var(--amber-soft)}
+  tr.drag td{opacity:.45}
+  tr.over td{box-shadow:inset 0 3px 0 var(--blue)}
+  tr[draggable=true]{cursor:grab}
   .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;margin-right:6px}
   .num.ff{background:var(--blue);font-size:10px}
-  .addr{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
   .prio{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--red);border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+  .tag{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+  .tag.pin{background:var(--blue);color:#fff;cursor:pointer}
+  .tag.late{background:#b00020;color:#fff}
+  .tag.wait{background:#fff;color:var(--muted);border:1px solid var(--line)}
+  input.t,input.m{font:inherit;font-weight:600;color:inherit;border:1px solid transparent;border-radius:6px;background:rgba(255,255,255,.65);padding:2px 4px}
+  input.t{width:92px}
+  input.m{width:56px;text-align:right}
+  input.t:hover,input.m:hover,input.t:focus,input.m:focus{border-color:var(--blue);background:#fff;outline:0}
+  .ib{border:1px solid var(--line);background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:13px;color:var(--ink);padding:0}
+  .ib:disabled{opacity:.3;cursor:default}
+  .grip{color:var(--muted);margin-right:6px;font-size:15px;user-select:none}
   .coord{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
   .coords a{color:var(--red);font-weight:600;text-decoration:none;white-space:nowrap}
   ul{margin:6px 0;padding-left:20px}
   li{margin:3px 0}
   .warn{background:var(--amber-soft);border:1px solid #f3d59b;border-radius:10px;padding:10px 16px;font-size:13px}
-  .pin{background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font-size:12px}
-  .pin.ff{background:var(--blue);width:34px;height:34px;font-size:10px}
   footer{margin-top:28px;color:var(--muted);font-size:12px}
-  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
-  @media print{body{background:#fff}#map{height:320px}.btn{display:none}}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}th,td{padding:8px 6px}td.time{width:auto}td.dur{width:auto}.grip{display:none}}
+  @media print{body{background:#fff}#map{height:320px}.btn,.bar,.hint,td.act,th.act{display:none}input.t,input.m{border:0;background:none}}
 </style>
 </head>
 <body>
@@ -54,67 +71,217 @@
 <header>
   <div class="eyebrow">FlexFilms · Coca-Cola Tết 2027</div>
   <h1>Lịch trình scout location</h1>
-  <div class="meta">6 location · xe 16 chỗ · đi Làng SOS đầu tiên · ưu tiên Villa A83/A85 và Làng SOS · Làng SOS tránh giờ 11h–13h</div>
+  <div class="meta">Scout 05/12 · xe 16 chỗ · Làng SOS hẹn 10:00 · ưu tiên Villa A83/A85 và Làng SOS · chiều ghé Nhà cô Tuyết (Hoà Hưng)</div>
 </header>
 
 <div class="stats">
-  <div class="stat"><b>06:00</b><span>Xuất phát FlexFilms</span></div>
-  <div class="stat"><b>~16:45</b><span>Về lại FlexFilms</span></div>
-  <div class="stat"><b>~114 km</b><span>Tổng quãng đường</span></div>
-  <div class="stat"><b>~5h30</b><span>Thời gian chạy xe</span></div>
+  <div class="stat"><b id="sStart">–</b><span>Xuất phát FlexFilms</span></div>
+  <div class="stat"><b id="sEnd">–</b><span>Về lại FlexFilms</span></div>
+  <div class="stat"><b id="sKm">–</b><span>Tổng quãng đường</span></div>
+  <div class="stat"><b id="sDrive">–</b><span>Thời gian chạy xe</span></div>
 </div>
 
-<iframe id="map" src="https://www.google.com/maps/embed?origin=mfe&pb=!1m33!4m32!4m3!3m2!1d10.7368503!2d106.7081136!4m3!3m2!1d10.8385777!2d106.6466763!4m3!3m2!1d10.9005581!2d106.6042954!4m3!3m2!1d10.7989322!2d106.6524119!4m3!3m2!1d10.7512135!2d106.6632936!4m3!3m2!1d10.7903!2d106.8176!4m3!3m2!1d10.8323257!2d106.7307272!4m3!3m2!1d10.7368503!2d106.7081136!3m1!1svi!5m1!1svi" style="width:100%;border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-<a class="btn" target="_blank" href="https://www.google.com/maps/dir/10.7368503,106.7081136/10.8385777,106.6466763/10.9005581,106.6042954/10.7989322,106.6524119/10.7512135,106.6632936/10.7903,106.8176/10.8323257,106.7307272/10.7368503,106.7081136">Mở chỉ đường trên Google Maps</a>
+<iframe id="map" style="width:100%;border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+<a class="btn" id="gmaps" target="_blank">Mở chỉ đường trên Google Maps</a>
 
 <h2>Lịch trình</h2>
+<p class="hint">Sửa trực tiếp: giờ xuất phát, giờ bắt đầu từng điểm (sẽ được ghim, bấm nhãn “ghim” để bỏ), số phút ở mỗi điểm và số phút di chuyển. Đổi thứ tự bằng cách kéo thả dòng hoặc bấm ▲ ▼. Thay đổi chỉ lưu trên máy này; bấm “Chép link lịch này” để gửi cho người khác.</p>
+<div class="bar">
+  <button class="btn ghost" id="share">Chép link lịch này</button>
+  <button class="btn ghost" id="reset">Về lịch gốc</button>
+  <span id="msg"></span>
+</div>
 <table>
-  <thead><tr><th>Giờ</th><th>Thời lượng</th><th>Việc</th></tr></thead>
-  <tbody>
-    <tr class="base"><td class="time">05:45 – 06:00</td><td class="dur">15 phút</td><td class="place"><span class="num ff">FF</span>Tập trung tại FlexFilms</td></tr>
-    <tr class="move"><td class="time">06:00 – 06:45</td><td class="dur">45 phút</td><td>Di chuyển 18,2 km</td></tr>
-    <tr class="stop key"><td class="time">06:45 – 07:45</td><td class="dur"><b>1 giờ</b></td><td class="place"><span class="num">1</span>Làng trẻ em SOS Gò Vấp <span class="prio">Ưu tiên</span></td></tr>
-    <tr class="move"><td class="time">07:45 – 08:20</td><td class="dur">35 phút</td><td>Di chuyển 10,4 km</td></tr>
-    <tr class="stop"><td class="time">08:20 – 09:05</td><td class="dur">45 phút</td><td class="place"><span class="num">2</span>Phim trường Hồng Phượng</td></tr>
-    <tr class="move"><td class="time">09:05 – 09:50</td><td class="dur">45 phút</td><td>Di chuyển 15,4 km</td></tr>
-    <tr class="stop"><td class="time">09:50 – 10:30</td><td class="dur">40 phút</td><td class="place"><span class="num">3</span>Chung cư K300</td></tr>
-    <tr class="move"><td class="time">10:30 – 11:05</td><td class="dur">35 phút</td><td>Di chuyển 6,6 km</td></tr>
-    <tr class="stop"><td class="time">11:05 – 11:45</td><td class="dur">40 phút</td><td class="place"><span class="num">4</span>Hẻm Phạm Đôn</td></tr>
-    <tr class="break"><td class="time">11:45 – 12:35</td><td class="dur">50 phút</td><td><b>Ăn trưa</b> (Chợ Lớn)</td></tr>
-    <tr class="move"><td class="time">12:35 – 13:40</td><td class="dur">1 giờ 5 phút</td><td>Di chuyển 23,4 km</td></tr>
-    <tr class="stop key"><td class="time">13:40 – 14:25</td><td class="dur"><b>45 phút</b></td><td class="place"><span class="num">5</span>Palm Villa A83 / A85 <span class="prio">Ưu tiên</span></td></tr>
-    <tr class="move"><td class="time">14:25 – 15:20</td><td class="dur">55 phút</td><td>Di chuyển 16,9 km</td></tr>
-    <tr class="stop"><td class="time">15:20 – 15:55</td><td class="dur">35 phút</td><td class="place"><span class="num">6</span>Phim trường Cô 7 Vườn Lan</td></tr>
-    <tr class="move"><td class="time">15:55 – 16:45</td><td class="dur">50 phút</td><td>Di chuyển 22,6 km</td></tr>
-    <tr class="base"><td class="time">~16:45</td><td class="dur"></td><td class="place"><span class="num ff">FF</span>Về FlexFilms</td></tr>
-  </tbody>
+  <thead><tr><th>Giờ</th><th>Thời lượng</th><th>Việc</th><th class="act"></th></tr></thead>
+  <tbody id="rows"></tbody>
 </table>
 
 <h2>Toạ độ pin</h2>
 <table class="coords">
   <thead><tr><th>Điểm</th><th>Địa chỉ</th><th>Toạ độ</th><th></th></tr></thead>
-  <tbody>
-    <tr><td><span class="num ff">FF</span>FlexFilms</td><td>11 Đường số 40, KĐC Tân Quy Đông, Tân Hưng</td><td class="coord">10.7368503, 106.7081136</td><td><a target="_blank" href="https://www.google.com/maps?q=10.7368503,106.7081136">Mở pin</a></td></tr>
-    <tr><td><span class="num">1</span>Làng trẻ em SOS</td><td>697 Quang Trung, An Hội Tây, Gò Vấp</td><td class="coord">10.8385777, 106.6466763</td><td><a target="_blank" href="https://www.google.com/maps?q=10.8385777,106.6466763">Mở pin</a></td></tr>
-    <tr><td><span class="num">2</span>Phim trường Hồng Phượng</td><td>7 Tổ 53 ấp Thới Tứ 2, Đông Thạnh, Hóc Môn</td><td class="coord">10.9005581, 106.6042954</td><td><a target="_blank" href="https://www.google.com/maps?q=10.9005581,106.6042954">Mở pin</a></td></tr>
-    <tr><td><span class="num">3</span>Chung cư K300</td><td>28 Quách Văn Tuấn, Bảy Hiền</td><td class="coord">10.7989322, 106.6524119</td><td><a target="_blank" href="https://www.google.com/maps?q=10.7989322,106.6524119">Mở pin</a></td></tr>
-    <tr><td><span class="num">4</span>Hẻm Phạm Đôn</td><td>15B Phạm Đôn, Chợ Lớn</td><td class="coord">10.7512135, 106.6632936</td><td><a target="_blank" href="https://www.google.com/maps?q=10.7512135,106.6632936">Mở pin</a></td></tr>
-    <tr><td><span class="num">5</span>Palm Villa A83 / A85</td><td>Palm City, Long Trường, TP Thủ Đức</td><td class="coord">10.7903, 106.8176</td><td><a target="_blank" href="https://www.google.com/maps?q=10.7903,106.8176">Mở pin</a></td></tr>
-    <tr><td><span class="num">6</span>Vườn Lan</td><td>42 Đường số 26, Hiệp Bình</td><td class="coord">10.8323257, 106.7307272</td><td><a target="_blank" href="https://www.google.com/maps?q=10.8323257,106.7307272">Mở pin</a></td></tr>
-  </tbody>
+  <tbody id="pins"></tbody>
 </table>
 
 <h2>Lưu ý</h2>
 <div class="warn">
   <ul>
-    <li>Làng SOS: đoàn tới 06:45, báo trước làng để có người đón sớm.</li>
-    <li>Hẻm Phạm Đôn: xe 16 chỗ thả đoàn đầu hẻm, đi bộ vào.</li>
+    <li>Làng SOS: hẹn 10:00, tránh khung 11h–13h. Báo trước làng để có người đón.</li>
     <li>Palm: báo trước bảo vệ biển số xe, gửi tài xế số căn A83 / A85.</li>
+    <li>Nhà cô Tuyết: nhà trong hẻm 91 Hoà Hưng, xe 16 chỗ thả đoàn đầu hẻm, đi bộ vào. Pin đang lấy gần đúng theo hẻm, xin chủ nhà gửi định vị chính xác.</li>
+    <li>Thời gian di chuyển là ước tính (khoảng 3 phút/km), có thể sửa tay từng chặng.</li>
   </ul>
 </div>
 
 <footer>FlexFilms · Coke Tết 2027 · Scout location</footer>
 </div>
 
+<script>
+(function(){
+  var P = {
+    FF:   {name:'FlexFilms', addr:'11 Đường số 40, KĐC Tân Quy Đông, Tân Hưng', c:'10.7368503,106.7081136'},
+    SOS:  {name:'Làng trẻ em SOS Gò Vấp', addr:'697 Quang Trung, An Hội Tây, Gò Vấp', c:'10.8385777,106.6466763', key:1},
+    HP:   {name:'Phim trường Hồng Phượng', addr:'7 Tổ 53 ấp Thới Tứ 2, Đông Thạnh, Hóc Môn', c:'10.9005581,106.6042954'},
+    VL:   {name:'Phim trường Cô 7 Vườn Lan', addr:'42 Đường số 26, Hiệp Bình', c:'10.8323257,106.7307272'},
+    PALM: {name:'Palm Villa A83 / A85', addr:'Palm City, Long Trường, TP Thủ Đức', c:'10.7903,106.8176', key:1},
+    HH:   {name:'Nhà cô Tuyết – Hoà Hưng', addr:'91/8G Hoà Hưng (hẻm 91) · pin gần đúng', c:'10.7780642,106.673834'},
+    LUNCH:{name:'Ăn trưa', brk:1}
+  };
+  // quãng đường lái xe (km), hàng = điểm đi, cột = điểm đến
+  var ORD = ['FF','SOS','HP','PALM','VL','HH'];
+  var KM = {
+    FF:  [0,16.9,26.3,19.1,14.4,7.6],
+    SOS: [17.3,0,9.8,26.4,10.5,12.4],
+    HP:  [26.7,9.7,0,38.7,19.8,21.1],
+    PALM:[19.1,26.4,37.6,0,17.0,22.2],
+    VL:  [14.7,10.4,19.8,16.5,0,10.5],
+    HH:  [8.3,11.9,20.6,22.9,11.5,0]
+  };
+  var DEF = {start:'07:15', legs:{}, items:[
+    {id:'HP',dur:45},{id:'SOS',dur:60,at:'10:00'},{id:'VL',dur:35},{id:'LUNCH',dur:50},{id:'PALM',dur:45},{id:'HH',dur:40}
+  ]};
+  var LS = 'cokeTet2027_scout_0512_v1';
+  var S = load();
+
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function valid(s){
+    if(!s || !Array.isArray(s.items) || !/^\d\d:\d\d$/.test(s.start||'')) return false;
+    var seen = {};
+    for(var i=0;i<s.items.length;i++){ var it=s.items[i]; if(!P[it.id]||it.id==='FF'||seen[it.id]) return false; seen[it.id]=1; it.dur=Math.max(0,+it.dur||0); }
+    if(Object.keys(seen).length !== DEF.items.length) return false;
+    if(!s.legs || typeof s.legs!=='object') s.legs={};
+    return true;
+  }
+  function load(){
+    try{
+      var m = location.hash.match(/s=([^&]+)/);
+      if(m){ var h = JSON.parse(decodeURIComponent(escape(atob(m[1])))); if(valid(h)) return h; }
+      var l = JSON.parse(localStorage.getItem(LS)||'null'); if(valid(l)) return l;
+    }catch(e){}
+    return clone(DEF);
+  }
+  function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+  function enc(){ return btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }
+
+  function toMin(t){ var a=t.split(':'); return (+a[0])*60+(+a[1]); }
+  function fmt(m){ m=((Math.round(m)%1440)+1440)%1440; var h=Math.floor(m/60), n=m%60; return (h<10?'0':'')+h+':'+(n<10?'0':'')+n; }
+  function durTxt(m){ var h=Math.floor(m/60), n=m%60; return h ? h+'h'+(n? (n<10?'0':'')+n : '') : n+' phút'; }
+  function km(a,b){ return KM[a][ORD.indexOf(b)]; }
+  function kmTxt(k){ return k.toFixed(1).replace('.',','); }
+  function legMin(a,b){ var k=a+'>'+b; return (S.legs[k]!=null) ? S.legs[k] : Math.max(5, Math.round(km(a,b)*3/5)*5); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  function compute(){
+    var t = toMin(S.start), prev='FF', out=[], totalKm=0, drive=0, n=0;
+    S.items.forEach(function(it,i){
+      var p=P[it.id], row={it:it,i:i,p:p};
+      if(!p.brk){
+        var k=km(prev,it.id), m=legMin(prev,it.id);
+        out.push({move:1,from:prev,to:it.id,km:k,min:m,t0:t,t1:t+m});
+        t+=m; totalKm+=k; drive+=m; prev=it.id; row.n=++n;
+      }
+      row.arr=t;
+      if(it.at){ var a=toMin(it.at); if(a>=t){ row.wait=a-t; t=a; } else row.late=t-a; }
+      row.t0=t; t+=it.dur; row.t1=t; out.push(row);
+    });
+    var k2=km(prev,'FF'), m2=legMin(prev,'FF');
+    out.push({move:1,from:prev,to:'FF',km:k2,min:m2,t0:t,t1:t+m2});
+    return {rows:out,end:t+m2,km:totalKm+k2,drive:drive+m2};
+  }
+
+  function render(){
+    var R=compute(), h='';
+    h+='<tr class="base"><td class="time"><input class="t" type="time" data-k="start" value="'+S.start+'"></td><td class="dur"></td><td class="place"><span class="num ff">FF</span>Xuất phát từ FlexFilms</td><td class="act"></td></tr>';
+    R.rows.forEach(function(r){
+      if(r.move){
+        h+='<tr class="move"><td class="time">'+fmt(r.t0)+' – '+fmt(r.t1)+'</td><td class="dur"><input class="m" type="number" min="0" step="5" data-k="leg" data-leg="'+r.from+'>'+r.to+'" value="'+r.min+'"> phút</td><td>Di chuyển '+kmTxt(r.km)+' km</td><td class="act"></td></tr>';
+        return;
+      }
+      var cls = r.p.brk ? 'break' : ('stop'+(r.p.key?' key':''));
+      var tags='';
+      if(r.it.at) tags+='<span class="tag pin" data-k="unpin" data-i="'+r.i+'" title="Bấm để bỏ ghim giờ">ghim '+r.it.at+' ✕</span>';
+      if(r.wait) tags+='<span class="tag wait">tới '+fmt(r.arr)+', chờ '+r.wait+' phút</span>';
+      if(r.late) tags+='<span class="tag late">trễ '+r.late+' phút</span>';
+      h+='<tr class="'+cls+'" draggable="true" data-i="'+r.i+'">'
+        +'<td class="time"><input class="t" type="time" data-k="at" data-i="'+r.i+'" value="'+fmt(r.t0)+'"> – '+fmt(r.t1)+'</td>'
+        +'<td class="dur"><input class="m" type="number" min="0" step="5" data-k="dur" data-i="'+r.i+'" value="'+r.it.dur+'"> phút</td>'
+        +'<td class="place"><span class="grip">⠿</span>'+(r.p.brk?'<b>':'<span class="num">'+r.n+'</span>')+esc(r.p.name)+(r.p.brk?'</b>':'')+(r.p.key?' <span class="prio">Ưu tiên</span>':'')+tags+'</td>'
+        +'<td class="act"><button class="ib" data-k="up" data-i="'+r.i+'"'+(r.i===0?' disabled':'')+' title="Lên">▲</button> <button class="ib" data-k="down" data-i="'+r.i+'"'+(r.i===S.items.length-1?' disabled':'')+' title="Xuống">▼</button></td></tr>';
+    });
+    h+='<tr class="base"><td class="time">~'+fmt(R.end)+'</td><td class="dur"></td><td class="place"><span class="num ff">FF</span>Về FlexFilms</td><td class="act"></td></tr>';
+    document.getElementById('rows').innerHTML=h;
+
+    document.getElementById('sStart').textContent=S.start;
+    document.getElementById('sEnd').textContent='~'+fmt(R.end);
+    document.getElementById('sKm').textContent='~'+Math.round(R.km)+' km';
+    document.getElementById('sDrive').textContent='~'+durTxt(R.drive);
+
+    var locs=S.items.filter(function(it){return !P[it.id].brk;}).map(function(it){return it.id;});
+    var route=['FF'].concat(locs,['FF']).map(function(id){return P[id].c;});
+    document.getElementById('gmaps').href='https://www.google.com/maps/dir/'+route.join('/');
+    var pb='!1m'+(route.length*4+1)+'!4m'+(route.length*4)+route.map(function(c){var a=c.split(',');return '!4m3!3m2!1d'+a[0]+'!2d'+a[1];}).join('')+'!3m1!1svi!5m1!1svi';
+    var src='https://www.google.com/maps/embed?origin=mfe&pb='+pb, mp=document.getElementById('map');
+    if(mp.getAttribute('src')!==src) mp.setAttribute('src',src);
+
+    var ph='';
+    ['FF'].concat(locs).forEach(function(id,i){
+      var p=P[id];
+      ph+='<tr><td>'+(i?'<span class="num">'+i+'</span>':'<span class="num ff">FF</span>')+esc(p.name)+'</td><td>'+esc(p.addr)+'</td><td class="coord">'+p.c.replace(',',', ')+'</td><td><a target="_blank" href="https://www.google.com/maps?q='+p.c+'">Mở pin</a></td></tr>';
+    });
+    document.getElementById('pins').innerHTML=ph;
+  }
+  function commit(){ save(); render(); }
+  function move(from,to){
+    if(to<0||to>=S.items.length||from===to) return;
+    var x=S.items.splice(from,1)[0]; S.items.splice(to,0,x); commit();
+  }
+  function say(t){ var m=document.getElementById('msg'); m.textContent=t; clearTimeout(say.t); say.t=setTimeout(function(){m.textContent='';},4000); }
+
+  var rows=document.getElementById('rows');
+  rows.addEventListener('change',function(e){
+    var el=e.target, k=el.dataset.k, i=+el.dataset.i;
+    if(k==='start'){ if(/^\d\d:\d\d/.test(el.value)) S.start=el.value.slice(0,5); }
+    else if(k==='at'){ if(/^\d\d:\d\d/.test(el.value)) S.items[i].at=el.value.slice(0,5); else delete S.items[i].at; }
+    else if(k==='dur'){ S.items[i].dur=Math.max(0,Math.round(+el.value||0)); }
+    else if(k==='leg'){ if(el.value==='') delete S.legs[el.dataset.leg]; else S.legs[el.dataset.leg]=Math.max(0,Math.round(+el.value||0)); }
+    else return;
+    commit();
+  });
+  rows.addEventListener('click',function(e){
+    var el=e.target.closest('[data-k]'); if(!el) return;
+    var k=el.dataset.k, i=+el.dataset.i;
+    if(k==='up') move(i,i-1);
+    else if(k==='down') move(i,i+1);
+    else if(k==='unpin'){ delete S.items[i].at; commit(); }
+  });
+  var dragI=null;
+  rows.addEventListener('dragstart',function(e){
+    var tr=e.target.closest('tr[draggable]'); if(!tr||e.target.tagName==='INPUT'){ e.preventDefault(); return; }
+    dragI=+tr.dataset.i; tr.classList.add('drag'); e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain',String(dragI));}catch(x){}
+  });
+  rows.addEventListener('dragover',function(e){
+    if(dragI===null) return; var tr=e.target.closest('tr[draggable]'); if(!tr) return;
+    e.preventDefault();
+    [].forEach.call(rows.querySelectorAll('tr.over'),function(x){x.classList.remove('over');}); tr.classList.add('over');
+  });
+  rows.addEventListener('drop',function(e){
+    var tr=e.target.closest('tr[draggable]'); if(dragI===null||!tr) return; e.preventDefault();
+    var from=dragI; dragI=null; move(from,+tr.dataset.i);
+  });
+  rows.addEventListener('dragend',function(){ dragI=null; render(); });
+
+  document.getElementById('share').addEventListener('click',function(){
+    var url=location.origin+location.pathname+'#s='+enc();
+    try{ history.replaceState(null,'','#s='+enc()); }catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){say('Đã chép link.');},function(){say('Link đang nằm trên thanh địa chỉ, chép từ đó.');});
+    else say('Link đang nằm trên thanh địa chỉ, chép từ đó.');
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    if(!confirm('Bỏ mọi chỉnh sửa và về lịch gốc?')) return;
+    S=clone(DEF); try{ localStorage.removeItem(LS); history.replaceState(null,'',location.pathname); }catch(e){}
+    render(); say('Đã về lịch gốc.');
+  });
+  render();
+})();
+</script>
 </body>
 </html>
